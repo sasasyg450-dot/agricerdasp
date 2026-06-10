@@ -1,0 +1,336 @@
+# index.html - Main HTML file for Agri Pintar website
+index_html = '''<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agri Pintar - Pusat informasi penyakit tanaman, hama, solusi pengendalian, dan rekomendasi produk pertanian untuk petani Indonesia">
+    <meta name="keywords" content="penyakit tanaman, hama tanaman, pertanian Indonesia, cabai, padi, jagung, timun, kacang panjang, pupuk, pestisida">
+    <meta name="author" content="Agri Pintar">
+    <title>Agri Pintar - Centra Informasi Penyakit Tanaman & Solusi Pertanian Indonesia</title>
+    
+    <!-- Meta tags for social media -->
+    <meta property="og:title" content="Agri Pintar - Solusi Penyakit Tanaman Indonesia">
+    <meta property="og:description" content="Informasi lengkap penyakit tanaman, hama, dan solusi pengendalian untuk petani Indonesia">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">🌱</span>
+                        <span class="logo-text">Agri <span class="logo-highlight">Pintar</span></span>
+                    </a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Beranda</a></li>
+                    <li class="nav-item"><a href="penyakit.html" class="nav-link">Penyakit Tanaman</a></li>
+                    <li class="nav-item"><a href="hama.html" class="nav-link">Hama Tanaman</a></li>
+                    <li class="nav-item"><a href="artikel.html" class="nav-link">Artikel Pertanian</a></li>
+                    <li class="nav-item"><a href="produk.html" class="nav-link">Produk Affiliate</a></li>
+                    <li class="nav-item"><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Solusi Lengkap <span class="text-green">Penyakit Tanaman</span> untuk Petani Indonesia</h1>
+            <p class="hero-subtitle">Temukan informasi lengkap tentang penyakit tanaman, hama, solusi pengendalian, dan rekomendasi produk pertanian terbaik untuk cabai, padi, jagung, timun, dan kacang panjang</p>
+            
+            <!-- Search Box -->
+            <div class="search-container hero-search">
+                <form id="heroSearchForm" class="search-form">
+                    <input 
+                        type="text" 
+                        id="heroSearchInput" 
+                        class="search-input" 
+                        placeholder="Cari penyakit, tanaman, gejala... (contoh: daun cabai menguning)"
+                        aria-label="Pencarian penyakit tanaman"
+                    >
+                    <button type="submit" class="search-button" aria-label="Telusuri">
+                        <span class="search-icon">🔍</span>
+                        <span class="search-text">Telusuri</span>
+                    </button>
+                </form>
+                <div class="search-suggestions">
+                    <p class="suggestion-title">Contoh pencarian:</p>
+                    <div class="suggestion-tags">
+                        <span class="tag" onclick="searchExample('virus kuning cabai')">Virus kuning cabai</span>
+                        <span class="tag" onclick="searchExample('blast padi')">Blast padi</span>
+                        <span class="tag" onclick="searchExample('bulai jagung')">Bulai jagung</span>
+                        <span class="tag" onclick="searchExample('antraknosa timun')">Antraknosa timun</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-cta">
+                <a href="penyakit.html" class="btn btn-primary btn-lg">
+                    <span>DATABASE PENYAKIT</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="produk.html" class="btn btn-secondary btn-lg">
+                    <span>PRODUK TERBAIK</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalPenyakit">0</div>
+                    <div class="stat-label">Penyakit dalam Database</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Tanaman Utama</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalArtikel">0</div>
+                    <div class="stat-label">Artikel Edukasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tanaman Populer -->
+    <section class="section plants-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tanaman <span class="text-green">Populer</span></h2>
+                <p class="section-subtitle">Penyakit yang paling sering menyerang tanaman utama petani Indonesia</p>
+            </div>
+            
+            <div class="plants-grid" id="plantsGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Penyakit Populer -->
+    <section class="section diseases-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Penyakit <span class="text-warning">Paling Bahaya</span></h2>
+                <p class="section-subtitle">Penyakit dengan tingkat bahaya tinggi yang perlu segera diantisipasi</p>
+            </div>
+            
+            <div class="diseases-grid" id="highRiskDiseases">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Artikel Terbaru -->
+    <section class="section articles-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Artikel <span class="text-green">Edukasi Terbaru</span></h2>
+                <p class="section-subtitle">Tips, panduan, dan informasi pertanian terkini untuk meningkatkan hasil panen</p>
+            </div>
+            
+            <div class="articles-grid" id="latestArticles">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div class="section-footer">
+                <a href="artikel.html" class="btn btn-outline btn-lg">
+                    <span>Lihat Semua Artikel</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Affiliate Unggulan -->
+    <section class="section products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Produk <span class="text-warning">Affiliate Unggulan</span></h2>
+                <p class="section-subtitle">Rekomendasi produk pertanian terbaik yang telah terbukti efektif</p>
+            </div>
+            
+            <div class="products-grid" id="featuredProducts">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div class="section-footer">
+                <a href="produk.html" class="btn btn-primary btn-lg">
+                    <span>Lihat Semua Produk</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Kategori <span class="text-green">Lengkap</span></h2>
+                <p class="section-subtitle">Navigasi mudah berdasarkan tanaman dan kategori penyakit</p>
+            </div>
+            
+            <div class="categories-wrapper">
+                <div class="category-group">
+                    <h3 class="category-group-title">Kategori Tanaman</h3>
+                    <div class="category-grid" id="plantCategories">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="category-group">
+                    <h3 class="category-group-title">Kategori Lainnya</h3>
+                    <div class="category-grid" id="otherCategories">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Butuh Bantuan Mengatasi Penyakit Tanaman?</h2>
+                <p class="cta-subtitle">Diskon khusus untuk produk pestisida dan fungisida terbaik!</p>
+                <div class="cta-buttons">
+                    <a href="produk.html" class="btn btn-primary btn-lg">
+                        <span>Beli Produk Sekarang</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                    <a href="penyakit.html" class="btn btn-outline btn-lg">
+                        <span>琼ari Solusi Penyakit</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🌱</span>
+                        <span class="logo-text">Agri <span class="logo-highlight">Pintar</span></span>
+                    </div>
+                    <p class="footer-desc">Pusat informasi lengkap penyakit tanaman, hama, dan solusi pertanian untuk petani Indonesia. Membantu meningkatkan hasil panen dengan informasi terpercaya.</p>
+                    <div class="footer-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-number" id="footerTotalPenyakit">0</span>
+                            <span class="mini-stat-label">Penyakit</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-number">5</span>
+                            <span class="mini-stat-label">Tanaman</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Navigasi</h4>
+                    <ul class="footer-menu">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="penyakit.html">Penyakit Tanaman</a></li>
+                        <li><a href="hama.html">Hama Tanaman</a></li>
+                        <li><a href="artikel.html">Artikel Pertanian</a></li>
+                        <li><a href="produk.html">Produk Affiliate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Kategori Tanaman</h4>
+                    <ul class="footer-menu">
+                        <li><a href="penyakit.html?tanaman=cabai">Cabai</a></li>
+                        <li><a href="penyakit.html?tanaman=padi">Padi</a></li>
+                        <li><a href="penyakit.html?tanaman=jagung">Jagung</a></li>
+                        <li><a href="penyakit.html?tanaman=timun">Timun</a></li>
+                        <li><a href="penyakit.html?tanaman=kacangpanjang">Kacang Panjang</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-title">Kontak Kami</h4>
+                    <ul class="contact-list">
+                        <li><span class="contact-icon">📍</span> Jakarta, Indonesia</li>
+                        <li><span class="contact-icon">📧</span> info@agripintar.id</li>
+                        <li><span class="contact-icon">📱</span> +62 812 3456 7890</li>
+                    </ul>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="YouTube">📺</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-grid">
+                    <p class="copyright">© 2026 Agri Pintar. Semua hak disimpan.</p>
+                    <ul class="footer-legal">
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="disclaimer.html">Disclaimer Affiliate</a></li>
+                        <li><a href="terms.html">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <p class="footer-note">Agri Pintar adalah situs affiliate. Kami mungkin menerima komisi dari pembelian produk melalui link kami, tanpa biaya tambahan untuk Anda.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Results Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Hasil Pencarian</h3>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <span>✕</span>
+                </button>
+            </div>
+            <div class="modal-body" id="searchResults">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+'''
+
+with open('agri_pintar/index.html', 'w', encoding='utf-8') as f:
+    f.write(index_html)
+
+print("✓ index.html created successfully")
